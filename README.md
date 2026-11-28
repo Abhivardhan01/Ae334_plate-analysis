@@ -1,3 +1,4 @@
+
 # AE334 – Analysis of Plates
 
 This repository contains MATLAB implementations for the analysis of thin rectangular plates using analytical methods and the Galerkin Finite Element Method (FEM), based on Kirchhoff-Love plate theory.
@@ -19,32 +20,32 @@ A Galerkin FEM framework is implemented in MATLAB for Kirchhoff-Love thin plate 
 
 ### Problem Description
 
-Consider a rectangular plate of length `a`, width `b`, and thickness `h`, subjected to a uniformly distributed transverse load `qz`.
+Consider a rectangular plate of length $a$, width $b$, and thickness $h$, subjected to a uniformly distributed transverse load $q_z$.
 
 The flexural rigidity is given by:
 
-\[
+$$
 D = \frac{Eh^3}{12(1-\nu^2)}
-\]
+$$
 
 where:
 
-- `E` – Young's modulus
-- `ν` – Poisson's ratio
-- `h` – Plate thickness
-- `D` – Flexural rigidity
+- $E$ – Young's modulus
+- $\nu$ – Poisson's ratio
+- $h$ – Plate thickness
+- $D$ – Flexural rigidity
 
 ### Galerkin Weak Formulation
 
 The governing weak formulation is:
 
-\[
+$$
 B(w,\delta w)=F(\delta w)
-\]
+$$
 
 The bending bilinear form is:
 
-\[
+$$
 \begin{aligned}
 B(w,\delta w)=D\int_A [&w_{,xx}\delta w_{,xx}
 +w_{,yy}\delta w_{,yy}\\
@@ -52,23 +53,23 @@ B(w,\delta w)=D\int_A [&w_{,xx}\delta w_{,xx}
 +w_{,yy}\delta w_{,xx})\\
 &+2(1-\nu)w_{,xy}\delta w_{,xy}]\,dA
 \end{aligned}
-\]
+$$
 
 The transverse loading contribution is:
 
-\[
+$$
 F(\delta w)=\int_A q_z\delta w\,dA
-\]
+$$
 
 ### Finite Element Discretization
 
-- The rectangular plate is discretized into four equal rectangular elements using a 2 × 2 mesh.
+- The rectangular plate is discretized into four equal rectangular elements using a $2\times2$ mesh.
 - Tensor-product cubic Hermite shape functions are used for displacement interpolation.
 - Four degrees of freedom are considered at each node:
 
-\[
+$$
 \{d\}=\{w,w_{,x},w_{,y},w_{,xy}\}^T
-\]
+$$
 
 - Element stiffness matrices and force vectors are evaluated using Gauss quadrature.
 - Element contributions are assembled into the global stiffness matrix and force vector.
